@@ -1,16 +1,63 @@
-# React + Vite
+# Student Records Manager — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React interface for managing student records, connected to a FastAPI + SQL Server backend. Supports adding, viewing, editing, and deleting students through a styled data table.
 
-Currently, two official plugins are available:
+# Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React (via Vite)
+- Fetch API for communicating with the backend
+- Plain CSS (no framework) — custom navy/gold theme
 
-## React Compiler
+# Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Live-updating table of student records (ID, name, age, field)
+- Add new students via a form
+- Edit existing students in place (reuses the same form)
+- Delete students with a single click
+- Record count and empty-state messaging for a polished feel
 
-## Expanding the ESLint configuration
+# Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+student-frontend/
+src/
+App.jsx # main component: state, API calls, table UI
+App.css # styling
+main.jsx # React entry point
+index.html
+vite.config.js
+
+# Setup
+
+     1. Prerequisites
+
+- Node.js and npm
+- The [backend API](https://github.com/baby-driver352/student-records-backend) running locally at `http://127.0.0.1:8000`
+  2.  Install dependencies
+
+//bash
+npm install
+
+     3. Configure the API URL
+
+In `src/App.jsx`, the backend URL is set here:
+
+//js
+const API_URL = 'http://127.0.0.1:8000';
+
+Update this if your backend runs on a different host or port.
+
+     4. Run the dev server
+
+//bash
+npm run dev
+
+The app will be available at `http://localhost:5173` (or the next available port, e.g. `5174`).
+
+# Notes
+
+- The backend must have CORS configured to allow requests from this frontend's origin (see the backend's `main.py`).
+- This project uses plain `fetch` calls with no external state-management library — all data lives in React's built-in `useState`.
+
+# Related
+
+- Backend repo: [student-records-backend](https://github.com/baby-driver352/student-records-backend)
